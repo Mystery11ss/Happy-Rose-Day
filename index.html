@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Rose Day</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #ff9a9e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+            perspective: 1200px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Premium Glass Card */
+        .card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 40px;
+            padding: 50px 30px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+            transform-style: preserve-3d;
+            overflow: hidden; /* For the shine effect */
+        }
+
+        /* Glass Shine Sweep Animation */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to bottom right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(45deg);
+            animation: shine 6s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; top: -100%; }
+            20% { left: 100%; top: 100%; }
+            100% { left: 100%; top: 100%; }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d6334d;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Typewriter Text Container */
+        .typewriter-container {
+            min-height: 80px;
+            margin-bottom: 20px;
+        }
+
+        .heartfelt-msg {
+            color: #444;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .image-container {
+            position: relative;
+            width: 190px;
+            height: 190px;
+            margin: 20px auto;
+            border-radius: 50%;
+            z-index: 5;
+        }
+
+        /* Pulse Aura */
+        .image-container::before {
+            content: '';
+            position: absolute;
+            top: -15px; left: -15px; right: -15px; bottom: -15px;
+            background: radial-gradient(circle, rgba(214,51,77,0.3) 0%, transparent 75%);
+            border-radius: 50%;
+            animation: pulse-glow 2.5s infinite ease-in-out;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 8px solid rgba(255,255,255,0.8);
+            position: relative;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 10px 25px rgba(255, 75, 43, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 75, 43, 0.6);
+        }
+
+        /* Elements for JS Animations */
+        .magic-trail {
+            position: absolute;
+            pointer-events: none;
+            font-size: 15px;
+            animation: fadeOut 1s forwards;
+            z-index: 9999;
+        }
+
+        @keyframes fadeOut {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-50px) scale(0); opacity: 0; }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); opacity: 0.4; }
+            50% { transform: scale(1.25); opacity: 0.7; }
+        }
+
+        .floating-emoji {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            opacity: 0.6;
+            animation: floatUpAnim linear infinite;
+        }
+
+        @keyframes floatUpAnim {
+            to { transform: translateY(-110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="card">
+        <h1 id="title">Happy Rose Day Sontai </h1>
+        
+        <div class="typewriter-container">
+            <p class="heartfelt-msg" id="typewriter-text"></p>
+        </div>
+
+        <div class="image-container">
+            <img src="RR.png" alt="Rose Image">
+        </div>
+
+        <p class="heartfelt-msg" style="font-size: 0.95rem; font-style: italic; opacity: 0.8;">
+            "Roses are red, violets are blue, the garden is jealous because I have you"
+        </p>
+
+        <button class="btn" onclick="celebrate()">Give Me Your Heart</button>
+    </div>
+
+    <script>
+        const card = document.getElementById('card');
+        const textElement = document.getElementById('typewriter-text');
+        const message = "I wanted the world’s rarest rose then I realized I already have you, You don’t just make life better ,  you make it beautiful";
+
+        // 1. Typewriter Effect
+        let i = 0;
+        function typeWriter() {
+            if (i < message.length) {
+                textElement.innerHTML += message.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+        window.onload = typeWriter;
+
+        // 2. 3D Card Tilt
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 20;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 20;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            
+            // Magic Trail
+            spawnTrail(e.pageX, e.pageY);
+        });
+
+        // 3. Magic Wand Trail
+        function spawnTrail(x, y) {
+            const trail = document.createElement('div');
+            trail.className = 'magic-trail';
+            const icons = ['✨', '❤️', '🌹', '💖'];
+            trail.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            trail.style.left = x + 'px';
+            trail.style.top = y + 'px';
+            document.body.appendChild(trail);
+            setTimeout(() => trail.remove(), 1000);
+        }
+
+        // 4. Background Floating Garden
+        function createFloatingGarden() {
+            const emoji = document.createElement('div');
+            emoji.className = 'floating-emoji';
+            const icons = ['🌹', '🌸', '🌷', '💘'];
+            emoji.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.animationDuration = (Math.random() * 5 + 7) + 's';
+            emoji.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(emoji);
+            setTimeout(() => emoji.remove(), 12000);
+        }
+        setInterval(createFloatingGarden, 800);
+
+        // 5. Grand Finale Celebration
+        function celebrate() {
+            const btn = document.querySelector('.btn');
+            btn.innerHTML = " Love You ❤️";
+            
+            // Mega burst
+            for(let j=0; j<100; j++) {
+                setTimeout(() => {
+                    const petal = document.createElement('div');
+                    petal.innerHTML = " ❤️ ";
+                    petal.style.position = "absolute";
+                    petal.style.left = "50%";
+                    petal.style.top = "50%";
+                    petal.style.fontSize = "20px";
+                    petal.style.transition = "all 2s ease-out";
+                    petal.style.pointerEvents = "none";
+                    document.body.appendChild(petal);
+
+                    const angle = Math.random() * Math.PI * 2;
+                    const dist = Math.random() * 800 + 200;
+                    const x = Math.cos(angle) * dist;
+                    const y = Math.sin(angle) * dist;
+
+                    setTimeout(() => {
+                        petal.style.transform = `translate(${x}px, ${y}px) rotate(360deg)`;
+                        petal.style.opacity = "0";
+                    }, 50);
+                    
+                    setTimeout(() => petal.remove(), 2000);
+                }, j * 10);
+            }
+        }
+    </script>
+</body>
+</html>
